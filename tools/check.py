@@ -88,5 +88,68 @@ def _photos():
             _assert_image(path, f"{name}.{ext}")
 
 
+def _tokens():
+    css = read("styles.css")
+    return dict(re.findall(r"(--[a-z-]+):\s*(#[0-9A-Fa-f]{6})", css))
+
+
+def _luminance(hex_colour):
+    r, g, b = (int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    chan = [(c / 12.92) if c <= 0.04045 else (((c + 0.055) / 1.055) ** 2.4)
+            for c in (r, g, b)]
+    return 0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2]
+
+
+def _ratio(fg, bg):
+    a, b = _luminance(fg), _luminance(bg)
+    hi, lo = max(a, b), min(a, b)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+@check("all palette tokens defined with exact spec values")
+def _palette():
+    expected = {
+        "--paper": "#F6F3ED", "--paper-raised": "#FBF9F5", "--border": "#E2DDD2",
+        "--ink": "#17150F", "--ink-muted": "#57513F", "--ink-faint": "#6B6559",
+        "--ink-label": "#8A8172", "--accent": "#C2410C", "--accent-deep": "#9A330A",
+        "--accent-tint": "#FBF4EF", "--accent-on-ink": "#E8763F",
+    }
+    got = _tokens()
+    for name, value in expected.items():
+        assert name in got, f"token not defined: {name}"
+        assert got[name].upper() == value, f"{name} is {got[name]}, expected {value}"
+
+
+@check("text contrast meets WCAG AA")
+def _contrast():
+    t = _tokens()
+    # (foreground, background, minimum, description)
+    pairs = [
+        ("--ink", "--paper", 4.5, "body heading on paper"),
+        ("--ink-muted", "--paper", 4.5, "body copy on paper"),
+        ("--ink-faint", "--paper", 4.5, "small secondary on paper"),
+        ("--accent", "--paper", 4.5, "accent on paper"),
+        ("--ink-label", "--paper", 3.0, "large mono label on paper"),
+        ("--paper", "--ink", 4.5, "body copy on ink band"),
+        ("--accent-on-ink", "--ink", 4.5, "accent on ink band"),
+    ]
+    for fg, bg, minimum, label in pairs:
+        got = _ratio(t[fg], t[bg])
+        assert got >= minimum, f"{label}: {fg} on {bg} is {got:.2f}:1, need {minimum}:1"
+
+
+@check("fonts self-hosted, no third-party font requests")
+def _fonts():
+    css = read("styles.css")
+    assert "fonts.googleapis.com" not in css, "Google Fonts CDN referenced in CSS"
+    assert "fonts.gstatic.com" not in css, "Google Fonts CDN referenced in CSS"
+    for family in ("Fraunces", "Inter", "IBM Plex Mono"):
+        assert f'font-family: "{family}"' in css, f"@font-face missing for {family}"
+    font_dir = os.path.join(ROOT, "assets", "fonts")
+    woff2 = [f for f in os.listdir(font_dir) if f.endswith(".woff2")] \
+        if os.path.isdir(font_dir) else []
+    assert len(woff2) >= 3, f"expected >=3 woff2 files, found {len(woff2)}"
+
+
 if __name__ == "__main__":
     sys.exit(main())

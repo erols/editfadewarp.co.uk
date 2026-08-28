@@ -13,3 +13,139 @@
    12. Media card
    13. Motion + responsive
 */
+
+/* ---------- 1. Fonts ---------- */
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/fraunces-0.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("assets/fonts/fraunces-3.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-1.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/plexmono-3.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/plexmono-8.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 2. Tokens ---------- */
+:root {
+  --paper: #F6F3ED;
+  --paper-raised: #FBF9F5;
+  --border: #E2DDD2;
+  --ink: #17150F;
+  --ink-muted: #57513F;
+  --ink-faint: #6B6559;
+  --ink-label: #8A8172;
+  --accent: #C2410C;
+  --accent-deep: #9A330A;
+  --accent-tint: #FBF4EF;
+  /* Accent for dark grounds. --accent is only 3.54:1 on --ink; this is 6.20:1. */
+  --accent-on-ink: #E8763F;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section-y: clamp(4rem, 10vw, 9rem);
+  --measure: 62ch;
+  --radius: 10px;
+}
+
+/* ---------- 3. Base + utilities ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.075rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.1rem); }
+h3 { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); }
+
+em { font-style: italic; color: var(--accent); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-deep); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.wrap { width: min(1200px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-y); }
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-label);
+}
+
+.skip {
+  position: absolute; left: -9999px;
+  background: var(--ink); color: var(--paper);
+  padding: 0.75rem 1.25rem; z-index: 100;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 0.95rem 1.7rem; border-radius: 999px;
+  text-decoration: none; border: 1.5px solid transparent;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--accent-deep); color: var(--paper); }
+.btn-secondary { border-color: var(--border); color: var(--ink); }
+.btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Dark bands: sections 05 and 07 */
+.band-ink { background: var(--ink); color: #D8D3C6; }
+.band-ink h2, .band-ink h3 { color: var(--paper); }
+.band-ink em { color: var(--accent-on-ink); }
+.band-ink a { color: var(--accent-on-ink); }
+.band-ink .label { color: #9A9382; }
