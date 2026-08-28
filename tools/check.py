@@ -281,5 +281,25 @@ def _about():
     assert "assets/portrait.webp" in html, "portrait not referenced"
 
 
+@check("all three secondary services present with their own anchors")
+def _also():
+    html = read("index.html")
+    assert 'id="also-offered"' in html, "no #also-offered section"
+    assert "band-ink" in html, "secondary services must sit on the ink band"
+    for anchor, name in (
+        ("voice-over", "Voice Over Editing"),
+        ("warping", "Track Warping / BPM Correction"),
+        ("loops", "Loop / Sample Editing"),
+    ):
+        assert f'id="{anchor}"' in html, f"missing anchor: #{anchor}"
+        assert name in html, f"missing service: {name}"
+    for phrase in (
+        "mouth clicks, plosives, loud breaths",
+        "Ableton Live Warp Markers",
+        "loop smoothly with no clips or clicks",
+    ):
+        assert phrase in html, f"verbatim secondary copy missing: {phrase!r}"
+
+
 if __name__ == "__main__":
     sys.exit(main())
