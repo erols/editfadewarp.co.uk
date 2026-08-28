@@ -57,9 +57,14 @@
   document.addEventListener("click", function (event) {
     var link = event.target.closest("[data-copy]");
     if (!link || !navigator.clipboard) return;
+    // Never hijack tel: — tapping a number should place the call.
+    if ((link.getAttribute("href") || "").indexOf("tel:") === 0) return;
     event.preventDefault();
     navigator.clipboard.writeText(link.getAttribute("data-copy")).then(function () {
-      if (status) status.textContent = "Copied to clipboard";
+      if (!status) return;
+      status.textContent = "";
+      window.setTimeout(function () { status.textContent = "Copied to clipboard"; }, 30);
+      window.setTimeout(function () { status.textContent = ""; }, 4000);
     }, function () {
       window.location.href = link.getAttribute("href");
     });
