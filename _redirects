@@ -6,7 +6,3 @@
 /testimonials/                           /#testimonials   301
 /contact/                                /#contact        301
 /blog/*                                  /                301
-
-# Cloudflare Pages serves a matching static asset before consulting this
-# file, so this catch-all cannot loop on / — it is served by index.html.
-/*                                       /                301

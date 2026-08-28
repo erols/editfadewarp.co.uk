@@ -384,6 +384,13 @@ def _redirects():
     text = read("_redirects")
     html = read("index.html")
     ids = set(re.findall(r'\sid="([^"]+)"', html))
+    for line in text.splitlines():
+        parts = line.split()
+        if parts and parts[0] == "/*":
+            raise AssertionError(
+                "bare /* catch-all redirects every asset request on Cloudflare Pages "
+                "(redirects are followed even when a static asset matches) — remove it"
+            )
     for old in OLD_URLS:
         line = next((l for l in text.splitlines() if l.split()[:1] == [old]), None)
         assert line, f"no redirect for {old}"
