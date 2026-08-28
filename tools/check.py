@@ -192,5 +192,37 @@ def _fonts():
     assert len(woff2) >= 3, f"expected >=3 woff2 files, found {len(woff2)}"
 
 
+@check("hero carries spec copy and no separate video service")
+def _hero():
+    html = read("index.html")
+    assert 'id="home"' in html, "no #home section"
+    assert "Let&rsquo;s bring your" in html, "hero tagline missing"
+    assert "to life" in html, "hero tagline incomplete"
+    assert "PODCAST EDITING" in html.upper(), "hero kicker missing"
+    assert "personalised attention" in html, "hero lede missing"
+    # 'Audio & video' is a mention only — never a service heading.
+    assert not re.search(r"<h[23][^>]*>\s*Video Editing", html), \
+        "Video Editing must not be a service heading"
+    assert not re.search(r"<h[23][^>]*>\s*Audio Restoration", html), \
+        "Audio Restoration must not be a service heading"
+
+
+@check("every image has alt, width and height")
+def _images():
+    html = read("index.html")
+    for tag in re.findall(r"<img\b[^>]*>", html):
+        assert "alt=" in tag, f"img without alt: {tag[:80]}"
+        assert "width=" in tag and "height=" in tag, \
+            f"img without width/height (causes layout shift): {tag[:80]}"
+
+
+@check("referenced local assets exist on disk")
+def _asset_refs():
+    html = read("index.html")
+    refs = re.findall(r'(?:src|srcset|href)="(assets/[^"\s]+)"', html)
+    for ref in refs:
+        assert os.path.exists(os.path.join(ROOT, ref)), f"missing asset: {ref}"
+
+
 if __name__ == "__main__":
     sys.exit(main())
