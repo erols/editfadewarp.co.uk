@@ -369,5 +369,46 @@ def _reveal():
         "reveal must only hide when JS has flagged motion support"
 
 
+OLD_URLS = [
+    "/services/podcast-editing/",
+    "/services/voice-over-editing/",
+    "/services/loop-sample-editing/",
+    "/services/track-warping-bpm-correction/",
+    "/testimonials/",
+    "/contact/",
+]
+
+
+@check("every old WordPress URL is redirected")
+def _redirects():
+    text = read("_redirects")
+    html = read("index.html")
+    ids = set(re.findall(r'\sid="([^"]+)"', html))
+    for old in OLD_URLS:
+        line = next((l for l in text.splitlines() if l.split()[:1] == [old]), None)
+        assert line, f"no redirect for {old}"
+        parts = line.split()
+        assert len(parts) >= 3 and parts[2] == "301", f"redirect for {old} must be 301"
+        target = parts[1]
+        if "#" in target:
+            anchor = target.split("#", 1)[1]
+            assert anchor in ids, f"{old} redirects to #{anchor}, which has no id"
+    assert "/blog/*" in text, "no /blog/* redirect"
+
+
+@check("favicon does not rely on gradient text")
+def _favicon():
+    svg = read("favicon.svg")
+    assert "background-clip" not in svg, \
+        "favicon must use flat colour — background-clip:text does not render in a favicon"
+
+
+@check("deployment metadata present")
+def _deploy_meta():
+    assert "Sitemap:" in read("robots.txt"), "robots.txt missing Sitemap line"
+    assert "editfadewarp.co.uk" in read("sitemap.xml"), "sitemap missing canonical URL"
+    assert "Cache-Control" in read("_headers"), "_headers missing Cache-Control"
+
+
 if __name__ == "__main__":
     sys.exit(main())
