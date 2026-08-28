@@ -355,7 +355,8 @@ def _motion():
     js = read("script.js")
     assert "prefers-reduced-motion" in css, "no reduced-motion media query in CSS"
     assert "prefers-reduced-motion" in js, "JS does not check prefers-reduced-motion"
-    assert "768" in js, "JS does not gate parallax below 768px"
+    assert "860" in js, "JS parallax gate must align with the 860px CSS layout breakpoint"
+    assert "NARROW_QUERY.matches" in js, "parallax width gate must be evaluated per frame, not once at load"
     assert "requestAnimationFrame" in js, "scroll work must be rAF-throttled"
 
 

@@ -257,7 +257,6 @@ img { max-width: 100%; height: auto; display: block; }
 .hero-media {
   border-radius: var(--radius); overflow: hidden;
   aspect-ratio: 7 / 8;
-  will-change: transform;
 }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -274,7 +273,6 @@ img { max-width: 100%; height: auto; display: block; }
   display: flex; gap: 1rem; list-style: none;
   margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0 var(--gutter);
   overflow-x: auto; scrollbar-width: none;
-  will-change: transform;
 }
 .showcase-track::-webkit-scrollbar { display: none; }
 .showcase-track li { flex: 0 0 clamp(120px, 15vw, 172px); }
@@ -323,7 +321,7 @@ img { max-width: 100%; height: auto; display: block; }
   display: grid; grid-template-columns: 0.85fr 1.15fr;
   gap: clamp(2rem, 5vw, 4rem); align-items: center;
 }
-.about-media { border-radius: var(--radius); overflow: hidden; will-change: transform; }
+.about-media { border-radius: var(--radius); overflow: hidden; }
 .about-copy h2 { margin: 0.75rem 0 1.25rem; max-width: 20ch; }
 .about-copy p + p { margin-top: 1rem; }
 .about-copy p:not(.label) { max-width: var(--measure); }
@@ -439,6 +437,10 @@ img { max-width: 100%; height: auto; display: block; }
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .js-motion .reveal.is-visible { opacity: 1; transform: none; }
+
+.js-motion .hero-media,
+.js-motion .showcase-track,
+.js-motion .about-media { will-change: transform; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

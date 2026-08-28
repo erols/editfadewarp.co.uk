@@ -73,7 +73,7 @@
 
 /* ---------- 3. Scroll reveals ---------- */
 var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var NARROW = window.matchMedia("(max-width: 768px)").matches;
+var NARROW_QUERY = window.matchMedia("(max-width: 860px)");
 var MOTION_OK = !REDUCED && "IntersectionObserver" in window;
 
 (function reveals() {
@@ -96,7 +96,7 @@ var MOTION_OK = !REDUCED && "IntersectionObserver" in window;
 
 /* ---------- 4. Parallax ---------- */
 (function parallax() {
-  if (!MOTION_OK || NARROW) return;
+  if (!MOTION_OK) return;
 
   var vertical = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
   var horizontal = Array.prototype.slice.call(document.querySelectorAll("[data-parallax-x]"));
@@ -105,6 +105,11 @@ var MOTION_OK = !REDUCED && "IntersectionObserver" in window;
   var ticking = false;
 
   function frame() {
+    if (NARROW_QUERY.matches) {
+      vertical.concat(horizontal).forEach(function (el) { el.style.transform = ""; });
+      ticking = false;
+      return;
+    }
     var viewport = window.innerHeight;
 
     vertical.forEach(function (el) {
