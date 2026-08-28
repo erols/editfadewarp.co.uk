@@ -232,6 +232,10 @@ def _showcase():
         assert f"assets/covers/{slug}.webp" in html, f"cover not referenced: {slug}"
     assert "podcasts that we&rsquo;ve worked on" in html \
         or "podcasts that we've worked on" in html, "showcase heading copy missing"
+    assert 'tabindex="0"' in html, \
+        "showcase track must be keyboard-focusable (WCAG 2.1.1)"
+    assert 'aria-label="Podcast cover artwork"' in html, \
+        "showcase track needs an accessible name"
 
 
 if __name__ == "__main__":
