@@ -348,3 +348,31 @@ img { max-width: 100%; height: auto; display: block; }
 .also .svc p { color: #C6C0B2; }
 .also .svc-toggle { color: var(--accent-on-ink); }
 .also .svc-toggle:hover { color: var(--paper); }
+
+/* ---------- 10. Testimonials ---------- */
+.testimonials h2 { margin-top: 0.75rem; }
+
+.quote-grid {
+  columns: 3 280px; column-gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.quote {
+  break-inside: avoid; margin: 0 0 1rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.5rem;
+}
+.quote blockquote {
+  margin: 0; font-family: var(--font-display); font-style: italic;
+  font-size: 1.02rem; line-height: 1.5; color: var(--ink);
+}
+.quote blockquote::before { content: "\201C"; color: var(--accent); }
+.quote blockquote::after { content: "\201D"; color: var(--accent); }
+.quote figcaption {
+  margin-top: 1rem; font-size: 0.8rem; color: var(--ink-faint);
+}
+.quote-who {
+  display: block; font-weight: 600; color: var(--ink);
+  font-size: 0.85rem; margin-bottom: 0.15rem;
+}

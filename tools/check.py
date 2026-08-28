@@ -301,5 +301,16 @@ def _also():
         assert phrase in html, f"verbatim secondary copy missing: {phrase!r}"
 
 
+@check("all six testimonials present and attributed")
+def _testimonials():
+    html = read("index.html")
+    assert 'id="testimonials"' in html, "no #testimonials section"
+    for who in ("Penny Dearmin", "Leslie Osborn", "Louise Rawlins Traynor",
+                "Bryan Sheard", "Casey Rosengren", "n2oukdnb"):
+        assert who in html, f"testimonial attribution missing: {who}"
+    n = len(re.findall(r"<blockquote\b", html))
+    assert n == 6, f"expected 6 blockquotes, found {n}"
+
+
 if __name__ == "__main__":
     sys.exit(main())
