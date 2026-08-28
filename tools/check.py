@@ -238,5 +238,34 @@ def _showcase():
         "showcase track needs an accessible name"
 
 
+@check("all four podcast services present with verbatim copy")
+def _services():
+    html = read("index.html")
+    assert 'id="services"' in html, "no #services section"
+    for name in ("Podcast Editing", "Mixing", "Mastering", "Show Notes"):
+        assert f">{name}<" in html, f"service card missing: {name}"
+    for phrase in (
+        "edit filler words, level the sound, and add intro/outro music",
+        "balance the levels of the speakers, music etc",
+        "consistent and industry-specific loudness",
+        "Descriptions and links for each episode",
+        "iZotope RX7",
+    ):
+        assert phrase in html, f"verbatim service copy missing: {phrase!r}"
+
+
+@check("expandable cards are accessible buttons")
+def _expanders():
+    html = read("index.html")
+    toggles = re.findall(r'<button[^>]*class="[^"]*svc-toggle[^"]*"[^>]*>', html)
+    assert toggles, "no .svc-toggle buttons found"
+    for tag in toggles:
+        assert 'aria-expanded="false"' in tag, f"toggle missing aria-expanded: {tag[:80]}"
+        assert "aria-controls=" in tag, f"toggle missing aria-controls: {tag[:80]}"
+    ids = set(re.findall(r'\sid="([^"]+)"', html))
+    for controls in re.findall(r'aria-controls="([^"]+)"', html):
+        assert controls in ids, f'aria-controls="{controls}" has no matching id'
+
+
 if __name__ == "__main__":
     sys.exit(main())

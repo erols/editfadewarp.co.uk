@@ -285,3 +285,35 @@ img { max-width: 100%; height: auto; display: block; }
   transition: transform 0.25s;
 }
 .showcase-track li:hover img { transform: translateY(-4px); }
+
+/* ---------- 7. Services ---------- */
+.services h2 { margin-top: 0.75rem; }
+
+.svc-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.svc {
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.5rem;
+}
+.svc h3 { margin-bottom: 0.6rem; }
+.svc p { margin: 0; font-size: 0.94rem; }
+
+.svc-toggle {
+  margin-top: 1rem; padding: 0; cursor: pointer;
+  background: none; border: 0;
+  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.svc-toggle::after { content: " +"; }
+.svc-toggle[aria-expanded="true"]::after { content: " –"; }
+.svc-toggle:hover { color: var(--accent-deep); }
+
+.svc-body { margin-top: 1rem; font-size: 0.9rem; }
+.svc-body ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
+.svc-body li { margin-bottom: 0.4rem; }

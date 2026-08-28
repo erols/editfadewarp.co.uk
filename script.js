@@ -37,3 +37,16 @@
     }
   });
 })();
+
+/* ---------- 2. Card expansion ---------- */
+(function expanders() {
+  document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".svc-toggle");
+    if (!toggle) return;
+    var body = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!body) return;
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", open ? "false" : "true");
+    body.hidden = open;
+  });
+})();
