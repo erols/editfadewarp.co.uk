@@ -317,3 +317,17 @@ img { max-width: 100%; height: auto; display: block; }
 .svc-body { margin-top: 1rem; font-size: 0.9rem; }
 .svc-body ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
 .svc-body li { margin-bottom: 0.4rem; }
+
+/* ---------- 8. About ---------- */
+.about-grid {
+  display: grid; grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 5vw, 4rem); align-items: center;
+}
+.about-media { border-radius: var(--radius); overflow: hidden; will-change: transform; }
+.about-copy h2 { margin: 0.75rem 0 1.25rem; max-width: 20ch; }
+.about-copy p + p { margin-top: 1rem; }
+.about-copy p:not(.label) { max-width: var(--measure); }
+
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+}

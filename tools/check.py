@@ -267,5 +267,19 @@ def _expanders():
         assert controls in ids, f'aria-controls="{controls}" has no matching id'
 
 
+@check("about section carries the verbatim bio")
+def _about():
+    html = read("index.html")
+    assert 'id="about"' in html, "no #about section"
+    assert "About Engin Hassan" in html, "about heading missing"
+    for phrase in (
+        "worked in audio editing and production for over 20 years",
+        "narrative styling, editing, music integration, and production",
+        "best tone and sound for their unique story",
+    ):
+        assert phrase in html, f"verbatim bio copy missing: {phrase!r}"
+    assert "assets/portrait.webp" in html, "portrait not referenced"
+
+
 if __name__ == "__main__":
     sys.exit(main())
