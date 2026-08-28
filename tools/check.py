@@ -33,6 +33,47 @@ def _files():
         read(path)
 
 
+@check("single h1")
+def _one_h1():
+    n = len(re.findall(r"<h1\b", read("index.html")))
+    assert n == 1, f"expected exactly 1 <h1>, found {n}"
+
+
+@check("SEO metadata present")
+def _seo():
+    html = read("index.html")
+    required = [
+        '<html lang="en-GB"',
+        '<meta name="description"',
+        '<meta property="og:title"',
+        '<meta property="og:description"',
+        '<meta property="og:image"',
+        '<meta name="twitter:card"',
+        '<link rel="canonical"',
+        'application/ld+json',
+    ]
+    for needle in required:
+        assert needle in html, f"missing from <head>: {needle}"
+
+
+@check("JSON-LD is valid JSON naming Engin Hassan")
+def _jsonld():
+    import json
+    html = read("index.html")
+    blocks = re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    assert blocks, "no JSON-LD block found"
+    data = json.loads(blocks[0])
+    assert "Engin Hassan" in json.dumps(data), "JSON-LD does not name Engin Hassan"
+
+
+@check("no third-party runtime requests")
+def _no_third_party():
+    html = read("index.html")
+    for url in re.findall(r'(?:src|href)="(https?://[^"]+)"', html):
+        assert "editfadewarp.co.uk" in url, f"third-party runtime request: {url}"
+
+
 def main():
     failed = 0
     for name, fn in CHECKS:
