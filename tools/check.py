@@ -224,5 +224,15 @@ def _asset_refs():
         assert os.path.exists(os.path.join(ROOT, ref)), f"missing asset: {ref}"
 
 
+@check("showcase contains all 13 covers")
+def _showcase():
+    html = read("index.html")
+    assert 'id="showcase"' in html, "no #showcase section"
+    for slug in COVERS:
+        assert f"assets/covers/{slug}.webp" in html, f"cover not referenced: {slug}"
+    assert "podcasts that we&rsquo;ve worked on" in html \
+        or "podcasts that we've worked on" in html, "showcase heading copy missing"
+
+
 if __name__ == "__main__":
     sys.exit(main())

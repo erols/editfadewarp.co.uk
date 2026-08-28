@@ -265,3 +265,23 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-media { order: -1; aspect-ratio: 4 / 3; }
 }
+
+/* ---------- 6. Showcase ---------- */
+.showcase { padding-bottom: calc(var(--section-y) * 0.7); }
+.showcase h2 { margin-top: 0.75rem; max-width: 18ch; }
+
+.showcase-track {
+  display: flex; gap: 1rem; list-style: none;
+  margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0 var(--gutter);
+  overflow-x: auto; scrollbar-width: none;
+  will-change: transform;
+}
+.showcase-track::-webkit-scrollbar { display: none; }
+.showcase-track li { flex: 0 0 clamp(120px, 15vw, 172px); }
+.showcase-track img {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  aspect-ratio: 1; object-fit: cover;
+  transition: transform 0.25s;
+}
+.showcase-track li:hover img { transform: translateY(-4px); }
