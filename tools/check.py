@@ -349,5 +349,24 @@ def _anchors():
         assert href in ids, f'href="#{href}" has no matching id'
 
 
+@check("motion respects prefers-reduced-motion and mobile")
+def _motion():
+    css = read("styles.css")
+    js = read("script.js")
+    assert "prefers-reduced-motion" in css, "no reduced-motion media query in CSS"
+    assert "prefers-reduced-motion" in js, "JS does not check prefers-reduced-motion"
+    assert "768" in js, "JS does not gate parallax below 768px"
+    assert "requestAnimationFrame" in js, "scroll work must be rAF-throttled"
+
+
+@check("reveal targets exist and default to visible without JS")
+def _reveal():
+    html = read("index.html")
+    css = read("styles.css")
+    assert 'class="svc reveal"' in html or "reveal" in html, "no .reveal elements"
+    assert ".js-motion .reveal" in css, \
+        "reveal must only hide when JS has flagged motion support"
+
+
 if __name__ == "__main__":
     sys.exit(main())

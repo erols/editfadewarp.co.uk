@@ -70,3 +70,73 @@
     });
   });
 })();
+
+/* ---------- 3. Scroll reveals ---------- */
+var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var NARROW = window.matchMedia("(max-width: 768px)").matches;
+var MOTION_OK = !REDUCED && "IntersectionObserver" in window;
+
+(function reveals() {
+  if (!MOTION_OK) return;
+  document.documentElement.classList.add("js-motion");
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, index) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      setTimeout(function () { el.classList.add("is-visible"); }, index * 70);
+      observer.unobserve(el);
+    });
+  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.1 });
+
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    observer.observe(el);
+  });
+})();
+
+/* ---------- 4. Parallax ---------- */
+(function parallax() {
+  if (!MOTION_OK || NARROW) return;
+
+  var vertical = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var horizontal = Array.prototype.slice.call(document.querySelectorAll("[data-parallax-x]"));
+  if (!vertical.length && !horizontal.length) return;
+
+  var ticking = false;
+
+  function frame() {
+    var viewport = window.innerHeight;
+
+    vertical.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > viewport) return;
+      var progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+      var strength = parseFloat(el.getAttribute("data-parallax")) || 0;
+      el.style.transform = "translate3d(0," + (-progress * strength * 100).toFixed(2) + "px,0)";
+    });
+
+    horizontal.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > viewport) return;
+      var progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+      var strength = parseFloat(el.getAttribute("data-parallax-x")) || 0;
+      el.style.transform = "translate3d(" + (-progress * strength * 300).toFixed(2) + "px,0,0)";
+    });
+
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(frame);
+  }, { passive: true });
+
+  window.addEventListener("resize", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(frame);
+  }, { passive: true });
+
+  frame();
+})();
