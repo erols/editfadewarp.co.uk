@@ -56,6 +56,17 @@ COVERS = [
 ]
 
 
+def _assert_image(path, label):
+    """Magic-byte check: JPEG starts FF D8 FF; WebP is RIFF....WEBP."""
+    with open(path, "rb") as fh:
+        head = fh.read(12)
+    if path.endswith(".jpg"):
+        assert head[:3] == b"\xff\xd8\xff", f"not a valid JPEG: {label}"
+    elif path.endswith(".webp"):
+        assert head[:4] == b"RIFF" and head[8:12] == b"WEBP", \
+            f"not a valid WebP: {label}"
+
+
 @check("all 13 covers present as webp + jpg")
 def _covers():
     assert len(COVERS) == 13, f"expected 13 cover slugs, got {len(COVERS)}"
@@ -64,6 +75,7 @@ def _covers():
             path = os.path.join(ROOT, "assets", "covers", f"{slug}.{ext}")
             assert os.path.exists(path), f"missing cover: {slug}.{ext}"
             assert os.path.getsize(path) > 1024, f"cover too small: {slug}.{ext}"
+            _assert_image(path, f"{slug}.{ext}")
 
 
 @check("portrait and hero present as webp + jpg")
@@ -73,6 +85,7 @@ def _photos():
             path = os.path.join(ROOT, "assets", f"{name}.{ext}")
             assert os.path.exists(path), f"missing photo: {name}.{ext}"
             assert os.path.getsize(path) > 1024, f"photo too small: {name}.{ext}"
+            _assert_image(path, f"{name}.{ext}")
 
 
 if __name__ == "__main__":
