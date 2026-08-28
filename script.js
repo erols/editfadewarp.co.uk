@@ -50,3 +50,18 @@
     body.hidden = open;
   });
 })();
+
+/* ---------- 2b. Copy contact details ---------- */
+(function copyContact() {
+  var status = document.getElementById("copy-status");
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("[data-copy]");
+    if (!link || !navigator.clipboard) return;
+    event.preventDefault();
+    navigator.clipboard.writeText(link.getAttribute("data-copy")).then(function () {
+      if (status) status.textContent = "Copied to clipboard";
+    }, function () {
+      window.location.href = link.getAttribute("href");
+    });
+  });
+})();

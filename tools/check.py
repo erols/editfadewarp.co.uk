@@ -312,5 +312,42 @@ def _testimonials():
     assert n == 6, f"expected 6 blockquotes, found {n}"
 
 
+@check("contact has placeholder email and phone in one marked block")
+def _contact():
+    html = read("index.html")
+    assert 'id="contact"' in html, "no #contact section"
+    assert "hello@editfadewarp.co.uk" in html, "placeholder email missing"
+    assert "mailto:hello@editfadewarp.co.uk" in html, "email not a mailto link"
+    assert "tel:" in html, "phone not a tel link"
+    assert "CONTACT PLACEHOLDERS" in html, \
+        "placeholder block must carry the CONTACT PLACEHOLDERS comment marker"
+    assert "Replies within 24 hours" in html, "response promise missing"
+    assert "discuss pricing" in html, "pricing note missing"
+
+
+@check("no contact form anywhere")
+def _no_form():
+    html = read("index.html")
+    assert "<form" not in html, "spec forbids a contact form"
+    assert "<input" not in html, "spec forbids form inputs"
+
+
+@check("media card component defined but unused")
+def _media_card():
+    css = read("styles.css")
+    html = read("index.html")
+    assert ".media-card" in css, "media card component not styled"
+    assert 'class="media-card' not in html, \
+        "media card must not be used at launch — it is a component for later"
+
+
+@check("every in-page anchor resolves to an id")
+def _anchors():
+    html = read("index.html")
+    ids = set(re.findall(r'\sid="([^"]+)"', html))
+    for href in re.findall(r'href="#([^"]+)"', html):
+        assert href in ids, f'href="#{href}" has no matching id'
+
+
 if __name__ == "__main__":
     sys.exit(main())

@@ -376,3 +376,58 @@ img { max-width: 100%; height: auto; display: block; }
   display: block; font-weight: 600; color: var(--ink);
   font-size: 0.85rem; margin-bottom: 0.15rem;
 }
+
+/* ---------- 11. Contact + footer ---------- */
+.contact-inner { text-align: center; }
+.contact-inner h2 { margin: 0.75rem auto 0; max-width: 16ch; }
+.contact-note {
+  margin: 1.25rem auto 0; max-width: 46ch; color: #C6C0B2;
+}
+.contact-details {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 0.75rem 2rem; margin-top: 2.25rem;
+}
+.contact-link {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+  color: var(--paper); text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+}
+.contact-link:hover { color: var(--accent-on-ink); border-bottom-color: var(--accent-on-ink); }
+.contact-copied {
+  min-height: 1.4em; margin: 1rem 0 0;
+  font-family: var(--font-mono); font-size: 0.7rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-on-ink);
+}
+
+.footer { border-top: 1px solid var(--border); padding-block: 2.5rem; }
+.footer-inner {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  align-items: center; justify-content: space-between;
+}
+.footer-copy { margin: 0; font-size: 0.8rem; color: var(--ink-faint); }
+
+/* ---------- 12. Media card (component — unused at launch) ----------
+   Drop one of these into any section when a SoundCloud or YouTube embed
+   is ready. Set data-embed to the iframe URL; click-to-play keeps the
+   third-party iframe off the page until the visitor asks for it.
+
+   <div class="media-card" data-embed="https://www.youtube.com/embed/ID">
+     <button class="media-card-play">Play episode</button>
+   </div>
+*/
+.media-card {
+  position: relative; aspect-ratio: 16 / 9;
+  background: var(--accent-tint);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden;
+}
+.media-card[data-audio] { aspect-ratio: auto; min-height: 166px; }
+.media-card iframe { width: 100%; height: 100%; border: 0; display: block; }
+.media-card-play {
+  position: absolute; inset: 0; width: 100%; cursor: pointer;
+  background: none; border: 0;
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+}
+.media-card-play:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
