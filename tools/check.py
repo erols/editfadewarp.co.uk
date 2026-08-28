@@ -152,7 +152,7 @@ def _palette():
     expected = {
         "--paper": "#F6F3ED", "--paper-raised": "#FBF9F5", "--border": "#E2DDD2",
         "--ink": "#17150F", "--ink-muted": "#57513F", "--ink-faint": "#6B6559",
-        "--ink-label": "#8A8172", "--accent": "#C2410C", "--accent-deep": "#9A330A",
+        "--ink-label": "#6B6559", "--accent": "#C2410C", "--accent-deep": "#9A330A",
         "--accent-tint": "#FBF4EF", "--accent-on-ink": "#E8763F",
     }
     got = _tokens()
@@ -170,7 +170,7 @@ def _contrast():
         ("--ink-muted", "--paper", 4.5, "body copy on paper"),
         ("--ink-faint", "--paper", 4.5, "small secondary on paper"),
         ("--accent", "--paper", 4.5, "accent on paper"),
-        ("--ink-label", "--paper", 3.0, "large mono label on paper"),
+        ("--ink-label", "--paper", 4.5, "mono label on paper"),
         ("--paper", "--ink", 4.5, "body copy on ink band"),
         ("--accent-on-ink", "--ink", 4.5, "accent on ink band"),
     ]
@@ -318,7 +318,8 @@ def _contact():
     assert 'id="contact"' in html, "no #contact section"
     assert "hello@editfadewarp.co.uk" in html, "placeholder email missing"
     assert "mailto:hello@editfadewarp.co.uk" in html, "email not a mailto link"
-    assert "tel:" in html, "phone not a tel link"
+    assert "tel:+440000000000" not in html, \
+        "placeholder phone must not ship as a dialable link"
     assert "CONTACT PLACEHOLDERS" in html, \
         "placeholder block must carry the CONTACT PLACEHOLDERS comment marker"
     assert "Replies within 24 hours" in html, "response promise missing"
@@ -415,6 +416,14 @@ def _deploy_meta():
     assert "Sitemap:" in read("robots.txt"), "robots.txt missing Sitemap line"
     assert "editfadewarp.co.uk" in read("sitemap.xml"), "sitemap missing canonical URL"
     assert "Cache-Control" in read("_headers"), "_headers missing Cache-Control"
+
+
+@check("internal docs and tooling are not publicly reachable")
+def _private_paths():
+    text = read("_redirects")
+    for path in ("/CLAUDE.md", "/docs/*", "/tools/*"):
+        assert any(l.split()[:1] == [path] for l in text.splitlines()), \
+            f"no redirect shielding {path} — it would be served publicly"
 
 
 if __name__ == "__main__":

@@ -36,12 +36,12 @@ Primary: podcasters. Secondary, reachable by anchor link: voice-over clients, DJ
 | `--ink` | `#17150F` | Headings, dark bands |
 | `--ink-muted` | `#57513F` | Body copy |
 | `--ink-faint` | `#6B6559` | Small secondary text |
-| `--ink-label` | `#8A8172` | Uppercase mono labels only (≥12px) |
+| `--ink-label` | `#6B6559` | Uppercase mono labels only (≥12px) |
 | `--accent` | `#C2410C` | Accent, links, italic emphasis |
 | `--accent-deep` | `#9A330A` | Hover |
 | `--accent-tint` | `#FBF4EF` | Accent card grounds |
 
-`--ink-label` sits near 3:1 against paper. It is restricted to large uppercase mono labels. Small text uses `--ink-faint` or darker.
+`--ink-label` is 5.21:1 against paper. An earlier value (#8A8172, 3.47:1) was rejected: it was justified as acceptable for "large" uppercase labels, but WCAG large text means ≥24px (or ≥18.66px bold), and every label on this page is smaller than that.
 
 ### Type
 
