@@ -147,11 +147,10 @@ Full-bleed ink panel. No form.
 
 - Heading: "Let's talk about your show."
 - Email: `info@editfadewarp.co.uk`
-- Phone placeholder: `+44 ····· ······`
 - Note: "Please contact me with project requirements to discuss pricing. Replies within 24 hours."
-- Click-to-copy on both email and phone.
+- Click-to-copy on the email.
 
-The email is real. **The phone number is still a placeholder** — both live in one clearly-commented block in `index.html` so either can be swapped in a single edit.
+Email is the only contact route. No phone number is published, at the owner's request. The address lives in one clearly-commented `CONTACT DETAILS` block in `index.html`.
 
 ### Footer
 Wordmark, copyright, and room for social links when they exist.
@@ -242,7 +241,6 @@ Cloudflare Pages, direct upload or Git-connected. No build command, output direc
 
 | Item | Needed for |
 |---|---|
-| Real phone number | Contact section |
 | Engin's own mic/desk photograph | Replacing the Unsplash hero placeholder |
 | Social / SoundCloud / YouTube URLs | Footer links, and eventually the embed cards |
 

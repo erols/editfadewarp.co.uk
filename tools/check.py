@@ -329,16 +329,16 @@ def _testimonials():
     assert n == 6, f"expected 6 blockquotes, found {n}"
 
 
-@check("contact has the real email and a placeholder phone in one marked block")
+@check("contact offers exactly one route: the email address")
 def _contact():
     html = read("index.html")
     assert 'id="contact"' in html, "no #contact section"
     assert "info@editfadewarp.co.uk" in html, "contact email missing"
     assert "mailto:info@editfadewarp.co.uk" in html, "email not a mailto link"
-    assert "tel:+440000000000" not in html, \
-        "placeholder phone must not ship as a dialable link"
-    assert "CONTACT PLACEHOLDERS" in html, \
-        "placeholder block must carry the CONTACT PLACEHOLDERS comment marker"
+    assert "tel:" not in html, "no phone number is published — nothing should link to tel:"
+    assert "contact-link-pending" not in html, "the phone placeholder was removed"
+    assert "CONTACT DETAILS" in html, \
+        "contact block must carry the CONTACT DETAILS comment marker"
     assert "Replies within 24 hours" in html, "response promise missing"
     assert "discuss pricing" in html, "pricing note missing"
 

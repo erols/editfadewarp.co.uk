@@ -4,15 +4,8 @@ Everything still outstanding on `feat/single-page-redesign`. The site is complet
 
 ## Blocking — must be done before launch
 
-**1. Replace the phone placeholder.**
-It lives in the marked block in `index.html` — search for `CONTACT PLACEHOLDERS`. The email is now real (`info@editfadewarp.co.uk`).
-- The phone is deliberately rendered as non-clickable dotted placeholder text, so nobody taps it and calls nothing. Once you have a real number, restore it as a link:
-  ```html
-  <a class="contact-link" href="tel:+44XXXXXXXXXX" data-copy="+44 XXXX XXXXXX">+44 XXXX XXXXXX</a>
-  ```
-  Then remove the `assert "tel:+440000000000" not in html` line from `_contact` in `tools/check.py`.
-
-Your current WordPress site publishes no phone number, which is why this one had to be invented.
+**1. ~~Contact details.~~ Done.**
+`info@editfadewarp.co.uk` is the only contact route on the page. The phone placeholder was removed at your request — there is no phone number and nothing links to `tel:`. If you later want one, add it inside the `CONTACT DETAILS` block in `index.html` and relax the `assert "tel:" not in html` line in `_contact` in `tools/check.py`.
 
 **2. Replace the hero photograph.**
 `assets/hero.{webp,jpg}` is an Unsplash stock image of someone who is not you, at a microphone that is not yours. The Unsplash licence permits commercial use with no attribution, so there is no legal blocker — but it does not convey a model release, and the alt text describes an identifiable person. Shoot your own mic and desk; the layout takes a 1400×1600 portrait crop directly.

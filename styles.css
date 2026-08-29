@@ -416,7 +416,6 @@ img { max-width: 100%; height: auto; display: block; }
   border-bottom: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
 }
 .band-ink .contact-link:hover { color: var(--accent-on-ink); border-bottom-color: var(--accent-on-ink); }
-.contact-link-pending { border-bottom-style: dashed; opacity: 0.75; cursor: default; }
 .contact-copied {
   min-height: 1.4em; margin: 1rem 0 0;
   font-family: var(--font-mono); font-size: 0.7rem;
