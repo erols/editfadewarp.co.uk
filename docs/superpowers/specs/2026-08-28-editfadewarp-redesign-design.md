@@ -15,7 +15,7 @@ All service and testimonial copy is carried over from the existing site verbatim
 - No contact form. No server-side code of any kind.
 - No CMS, no build step, no framework.
 - No Audio Restoration service page. It is not on the current site; the iZotope RX capability stays where it already lives, as a bullet inside Podcast Editing.
-- No Video Editing service. "Audio & video" appears only as a mention in the hero kicker.
+- No Audio Restoration service page; the iZotope RX capability stays as a bullet inside Podcast Audio Editing.
 - No SoundCloud or YouTube embeds yet. A reusable card component is built for them; it is used nowhere at launch.
 
 ## Audience
@@ -64,7 +64,7 @@ No square monogram at launch. A flat-colour, non-gradient variant is required fo
 Parallax is decoration and never load-bearing. Content is fully readable with all motion disabled.
 
 - Hero photo translates slower than the hero copy.
-- Showcase covers drift horizontally on scroll; pause on hover.
+- Showcase covers scroll in a carousel driven by arrow controls, not by page scroll.
 - Service and testimonial cards fade and rise on entry, lightly staggered.
 - About portrait scales up slightly on approach.
 
@@ -86,25 +86,28 @@ Split: copy left, photograph right.
 - Heading: "Let's bring your story *to life!*"
 - Lede: "Clients of EditFadeWarp receive personalised attention that starts with the first contact. Engin ensures that a client's vision for their podcast is achieved with clear communication throughout the editing process."
 - Buttons: "Get Started" → `#contact`; "See the work" → `#showcase`
-- Trust row: `20+ YEARS · 13 SHOWS · REPLY IN 24H`
 - Photo: a host at a podcast microphone. Unsplash placeholder at launch, to be replaced with Engin's own mic/desk photograph.
 
 ### 02 — Showcase `#showcase`
-Heading: "Here are a few podcasts that we've worked on". The 13 real cover images in a horizontally drifting row.
+Heading: "Here are a few podcasts that we've worked on". 15 real cover images in a **carousel** constrained to the same `.wrap` width as every other section, with a previous/next arrow either side. Arrows scroll by whole covers, a near-full page at a time, and disable at each end. The track stays swipeable and scroll-snapped, so touch and keyboard both work without the arrows.
 
-Blood Town · Changing Places · The Open Div · The Celtic Ride · Fairways to Leadership · E17 Art Trail · Moms Get It Done · Cedar Lewisohn Stories · Designed for Learning · Pipelines & Turbines · Wisconsin Legends · Built Tough · In-between Charges
+Earlier this was a full-bleed row that drifted horizontally on scroll; that read as broken on desktop, where it visibly overran the content column. The horizontal parallax is gone.
+
+Blood Town · Changing Places · The Open Div · The Celtic Ride · E17 Art Trail · Cedar Lewisohn Stories · Wisconsin Legends · Built Tough · In-between Charges · Business Owners Journey · Did Ya Know · French Culture Podcast · Age Tech Innovators · Net Effective · Skipping Stones
 
 ### 03 — Podcast Services `#services`
 Heading: "Podcast Services". Four cards, expanding in place to reveal the detail list.
 
-| Card | Summary (verbatim) |
+| Card | Summary |
 |---|---|
-| Podcast Editing | "We take your raw audio and edit filler words, level the sound, and add intro/outro music." |
-| Mixing | "We will balance the levels of the speakers, music etc, and use FX to get everything sounding broadcast ready" |
-| Mastering | "Final touch on the audio for consistent and industry-specific loudness" |
-| Show Notes | "Descriptions and links for each episode" |
+| Podcast Audio Editing | "We take your raw audio and edit filler words, level the sound, and add intro/outro music." |
+| Podcast Video Editing | "We provide a full video edit from your multi or single cam footage. We can add lower thirds, and any intro/outro graphics or animations you may wish to provide. We can work with video from any source, i.e. Riverside, Zoom, or your own camera footage. Editing within Riverside also available." |
+| Short Form Social Media Clips | "We can provide a series of short-form social media clips for your episodes. Optimised for YouTube, TikTok, Reels, LinkedIn. Or Audiograms for audio only podcasts." |
+| Show Notes | "SEO Optimised show notes for your episodes." |
 
-Podcast Editing expands to its full existing detail list:
+Mixing and Mastering were withdrawn as separate cards. Mastering survives as a bullet inside Podcast Audio Editing, which is where the existing detail copy already put it.
+
+Podcast Audio Editing expands to its full existing detail list:
 
 > We can take your raw audio and edit it down to a finished Podcast. Service includes —
 > - Editing dialogue for unwanted ums and ahs, long pauses, mis starts, mistakes etc.
@@ -128,27 +131,27 @@ Deliberately quieter: narrower column on an ink ground. Three cards, each expand
 - **Loop / Sample Editing** `#loops` — pulling loops and one-shots from live jams or recordings, smoothing loop points, warping to grid, exporting and naming to the client's spec.
 
 ### 06 — Testimonials `#testimonials`
-All six, verbatim, in a staggered masonry layout. Bryan Sheard and n2oukdnb are placed adjacent to the services they evidence.
+Six quotes, verbatim, in a staggered masonry layout.
 
 1. **Penny Dearmin**, Creator and Host — A True Crime Podcast
-2. **Leslie Osborn**, Host — Moms Get it Done Podcast
-3. **Louise Rawlins Traynor**, Host — The Celtic Ride Podcast
-4. **Bryan Sheard**, professional voice over talent
+2. **Louise Rawlins Traynor**, Host — The Celtic Ride Podcast
+3. **Matt Black**, Coldcut
+4. **Courtney Traub**, The French Culture Podcast
 5. **Casey Rosengren**, Opendiv.org
-6. **n2oukdnb**, UK Drum n Bass producer
+6. **Age Tech Innovators**, Podcast team
 
-Full quote text is carried over unchanged from the current testimonials page.
+Leslie Osborn, Bryan Sheard and n2oukdnb were withdrawn at the owner's request. Note that this removes the only testimonials evidencing the voice-over and track-warping services in `#also-offered`.
 
 ### 07 — Contact `#contact`
 Full-bleed ink panel. No form.
 
 - Heading: "Let's talk about your show."
-- Email placeholder: `hello@editfadewarp.co.uk`
+- Email: `info@editfadewarp.co.uk`
 - Phone placeholder: `+44 ····· ······`
 - Note: "Please contact me with project requirements to discuss pricing. Replies within 24 hours."
 - Click-to-copy on both email and phone.
 
-**Both contact details are placeholders.** They live in one clearly-commented block in `index.html` so they can be swapped in a single edit. The current WordPress site publishes neither, so real values are needed before launch.
+The email is real. **The phone number is still a placeholder** — both live in one clearly-commented block in `index.html` so either can be swapped in a single edit.
 
 ### Footer
 Wordmark, copyright, and room for social links when they exist.
@@ -160,7 +163,6 @@ Everything the new layout adds that is not on the current site. Needs sign-off b
 | String | Where |
 |---|---|
 | `PODCAST EDITING · AUDIO & VIDEO` | Hero kicker |
-| `20+ YEARS · 13 SHOWS · REPLY IN 24H` | Hero trust row — all three derived from existing facts (the bio, the 13 covers, the 24-hour reply promise) |
 | "See the work" | Hero secondary button |
 | "Also Offered" | Section 05 heading |
 | "Let's talk about your show." | Contact heading |
@@ -188,7 +190,7 @@ sitemap.xml
 favicon.svg
 assets/
   fonts/        # subset woff2
-  covers/       # 13 show covers, webp + jpg fallback
+  covers/       # 15 show covers, webp + jpg fallback
   portrait.*    # Engin at the desk
   hero.*        # host at mic
 ```
@@ -214,7 +216,7 @@ The current site has real URLs that may hold inbound links and rankings. `_redir
 /*                                    /                 301
 ```
 
-Cloudflare Pages serves a matching static asset before consulting `_redirects`, so the catch-all cannot loop on `/` — `index.html` is served directly. The catch-all only sweeps up stale WordPress paths (`/wp-admin/`, feeds, old attachment URLs).
+There is deliberately **no bare `/*` catch-all**. Cloudflare Pages follows redirects regardless of whether a static asset matches the request, so a catch-all would loop on `/` and hijack every CSS, JS, font and image request.
 
 ### SEO
 
@@ -240,7 +242,6 @@ Cloudflare Pages, direct upload or Git-connected. No build command, output direc
 
 | Item | Needed for |
 |---|---|
-| Real email address | Contact section |
 | Real phone number | Contact section |
 | Engin's own mic/desk photograph | Replacing the Unsplash hero placeholder |
 | Social / SoundCloud / YouTube URLs | Footer links, and eventually the embed cards |

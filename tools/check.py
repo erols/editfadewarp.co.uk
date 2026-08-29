@@ -91,9 +91,10 @@ def main():
 
 COVERS = [
     "blood-town", "changing-places", "the-open-div", "the-celtic-ride",
-    "fairways-to-leadership", "e17-art-trail", "moms-get-it-done",
-    "cedar-lewisohn-stories", "designed-for-learning", "pipelines-turbines",
-    "wisconsin-legends", "built-tough", "in-between-charges",
+    "e17-art-trail", "cedar-lewisohn-stories", "wisconsin-legends",
+    "built-tough", "in-between-charges", "business-owners-journey",
+    "did-ya-know", "french-culture-podcast", "age-tech-innovators",
+    "net-effective", "skipping-stones",
 ]
 
 
@@ -108,9 +109,9 @@ def _assert_image(path, label):
             f"not a valid WebP: {label}"
 
 
-@check("all 13 covers present as webp + jpg")
+@check("all 15 covers present as webp + jpg")
 def _covers():
-    assert len(COVERS) == 13, f"expected 13 cover slugs, got {len(COVERS)}"
+    assert len(COVERS) == 15, f"expected 15 cover slugs, got {len(COVERS)}"
     for slug in COVERS:
         for ext in ("webp", "jpg"):
             path = os.path.join(ROOT, "assets", "covers", f"{slug}.{ext}")
@@ -192,7 +193,7 @@ def _fonts():
     assert len(woff2) >= 3, f"expected >=3 woff2 files, found {len(woff2)}"
 
 
-@check("hero carries spec copy and no separate video service")
+@check("hero carries spec copy")
 def _hero():
     html = read("index.html")
     assert 'id="home"' in html, "no #home section"
@@ -200,9 +201,9 @@ def _hero():
     assert "to life" in html, "hero tagline incomplete"
     assert "PODCAST EDITING" in html.upper(), "hero kicker missing"
     assert "personalised attention" in html, "hero lede missing"
-    # 'Audio & video' is a mention only — never a service heading.
-    assert not re.search(r"<h[23][^>]*>\s*Video Editing", html), \
-        "Video Editing must not be a service heading"
+    assert "hero-meta" not in html, "the 20+ years / 13 shows trust row was removed"
+    # Audio Restoration is still not a separate offer — it lives inside
+    # Podcast Audio Editing as the iZotope RX bullet.
     assert not re.search(r"<h[23][^>]*>\s*Audio Restoration", html), \
         "Audio Restoration must not be a service heading"
 
@@ -224,7 +225,7 @@ def _asset_refs():
         assert os.path.exists(os.path.join(ROOT, ref)), f"missing asset: {ref}"
 
 
-@check("showcase contains all 13 covers")
+@check("showcase contains all 15 covers, in a carousel")
 def _showcase():
     html = read("index.html")
     assert 'id="showcase"' in html, "no #showcase section"
@@ -236,19 +237,33 @@ def _showcase():
         "showcase track must be keyboard-focusable (WCAG 2.1.1)"
     assert 'aria-label="Podcast cover artwork"' in html, \
         "showcase track needs an accessible name"
+    # The strip is a carousel inside .wrap, not a full-bleed parallax drift.
+    assert "data-carousel-prev" in html and "data-carousel-next" in html, \
+        "carousel needs both arrow controls"
+    assert 'aria-label="Previous covers"' in html \
+        and 'aria-label="Next covers"' in html, \
+        "carousel arrows need accessible names"
+    assert "data-parallax-x" not in html, \
+        "showcase no longer drifts — the carousel owns horizontal movement"
+    assert html.index('class="wrap"', html.index('id="showcase"')) \
+        < html.index('class="showcase-track"'), \
+        "carousel must sit inside .wrap so it matches the page content width"
 
 
 @check("all four podcast services present with verbatim copy")
 def _services():
     html = read("index.html")
     assert 'id="services"' in html, "no #services section"
-    for name in ("Podcast Editing", "Mixing", "Mastering", "Show Notes"):
+    for name in ("Podcast Audio Editing", "Podcast Video Editing",
+                 "Short Form Social Media Clips", "Show Notes"):
         assert f">{name}<" in html, f"service card missing: {name}"
+    for name in ("Mixing", "Mastering"):
+        assert f">{name}<" not in html, f"withdrawn service still listed: {name}"
     for phrase in (
         "edit filler words, level the sound, and add intro/outro music",
-        "balance the levels of the speakers, music etc",
-        "consistent and industry-specific loudness",
-        "Descriptions and links for each episode",
+        "full video edit from your multi or single cam footage",
+        "short-form social media clips for your episodes",
+        "SEO Optimised show notes for your episodes.",
         "iZotope RX7",
     ):
         assert phrase in html, f"verbatim service copy missing: {phrase!r}"
@@ -305,19 +320,21 @@ def _also():
 def _testimonials():
     html = read("index.html")
     assert 'id="testimonials"' in html, "no #testimonials section"
-    for who in ("Penny Dearmin", "Leslie Osborn", "Louise Rawlins Traynor",
-                "Bryan Sheard", "Casey Rosengren", "n2oukdnb"):
+    for who in ("Penny Dearmin", "Louise Rawlins Traynor", "Matt Black",
+                "Courtney Traub", "Casey Rosengren", "Age Tech Innovators"):
         assert who in html, f"testimonial attribution missing: {who}"
+    for who in ("Leslie Osborn", "Bryan Sheard", "n2oukdnb"):
+        assert who not in html, f"withdrawn testimonial still present: {who}"
     n = len(re.findall(r"<blockquote\b", html))
     assert n == 6, f"expected 6 blockquotes, found {n}"
 
 
-@check("contact has placeholder email and phone in one marked block")
+@check("contact has the real email and a placeholder phone in one marked block")
 def _contact():
     html = read("index.html")
     assert 'id="contact"' in html, "no #contact section"
-    assert "hello@editfadewarp.co.uk" in html, "placeholder email missing"
-    assert "mailto:hello@editfadewarp.co.uk" in html, "email not a mailto link"
+    assert "info@editfadewarp.co.uk" in html, "contact email missing"
+    assert "mailto:info@editfadewarp.co.uk" in html, "email not a mailto link"
     assert "tel:+440000000000" not in html, \
         "placeholder phone must not ship as a dialable link"
     assert "CONTACT PLACEHOLDERS" in html, \

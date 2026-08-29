@@ -246,15 +246,6 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }
 
-.hero-meta {
-  display: flex; flex-wrap: wrap; gap: 1.5rem;
-  margin: 2.25rem 0 0; font-size: 0.68rem;
-}
-.hero-meta span { position: relative; }
-.hero-meta span + span::before {
-  content: "·"; position: absolute; left: -0.85rem; color: var(--border);
-}
-
 .hero-media {
   border-radius: var(--radius); overflow: hidden;
   aspect-ratio: 7 / 8;
@@ -270,13 +261,39 @@ img { max-width: 100%; height: auto; display: block; }
 .showcase { padding-bottom: calc(var(--section-y) * 0.7); overflow: hidden; }
 .showcase h2 { margin-top: 0.75rem; max-width: 18ch; }
 
+/* Carousel sits inside .wrap, so the strip matches the rest of the page width. */
+.carousel {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.carousel-btn {
+  flex: 0 0 auto;
+  width: 2.5rem; height: 2.5rem;
+  display: grid; place-items: center;
+  padding: 0; cursor: pointer;
+  background: var(--paper-raised);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 1.4rem; line-height: 1;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.carousel-btn span { display: block; margin-top: -0.15em; }
+.carousel-btn:hover { border-color: var(--accent); color: var(--accent); }
+.carousel-btn[disabled] { opacity: 0.35; cursor: default; }
+.carousel-btn[disabled]:hover { border-color: var(--border); color: var(--ink); }
+
 .showcase-track {
+  flex: 1 1 auto; min-width: 0;
   display: flex; gap: 1rem; list-style: none;
-  margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0 var(--gutter);
+  margin: 0; padding: 0;
   overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
 }
 .showcase-track::-webkit-scrollbar { display: none; }
-.showcase-track li { flex: 0 0 clamp(120px, 15vw, 172px); }
+.showcase-track li { flex: 0 0 clamp(120px, 15vw, 172px); scroll-snap-align: start; }
 .showcase-track img {
   border-radius: var(--radius);
   border: 1px solid var(--border);
@@ -284,6 +301,10 @@ img { max-width: 100%; height: auto; display: block; }
   transition: transform 0.25s;
 }
 .showcase-track li:hover img { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-track { scroll-behavior: auto; }
+}
 
 /* ---------- 7. Services ---------- */
 .services h2 { margin-top: 0.75rem; }
@@ -443,12 +464,10 @@ img { max-width: 100%; height: auto; display: block; }
 .js-motion .reveal.is-visible { opacity: 1; transform: none; }
 
 .js-motion .hero-media,
-.js-motion .showcase-track,
 .js-motion .about-media { will-change: transform; }
 
 @media (max-width: 860px) {
   .js-motion .hero-media,
-  .js-motion .showcase-track,
   .js-motion .about-media { will-change: auto; }
 }
 

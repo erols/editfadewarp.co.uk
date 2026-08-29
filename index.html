@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EditFadeWarp — Podcast Editing, Mixing &amp; Mastering</title>
-  <meta name="description" content="Audio and video podcast editing, mixing and mastering by Engin Hassan. Over 20 years in audio production. Replies within 24 hours.">
+  <title>EditFadeWarp — Podcast Audio &amp; Video Editing</title>
+  <meta name="description" content="Audio and video podcast editing by Engin Hassan. Over 20 years in audio production. Replies within 24 hours.">
   <link rel="canonical" href="https://editfadewarp.co.uk/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://editfadewarp.co.uk/">
-  <meta property="og:title" content="EditFadeWarp — Podcast Editing, Mixing &amp; Mastering">
-  <meta property="og:description" content="Audio and video podcast editing, mixing and mastering by Engin Hassan. Over 20 years in audio production.">
+  <meta property="og:title" content="EditFadeWarp — Podcast Audio &amp; Video Editing">
+  <meta property="og:description" content="Audio and video podcast editing by Engin Hassan. Over 20 years in audio production.">
   <meta property="og:image" content="https://editfadewarp.co.uk/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -25,7 +25,7 @@
     "@type": "LocalBusiness",
     "name": "EditFadeWarp",
     "url": "https://editfadewarp.co.uk/",
-    "description": "Audio and video podcast editing, mixing and mastering.",
+    "description": "Audio and video podcast editing, show notes and short-form social clips.",
     "areaServed": "Worldwide",
     "founder": {
       "@type": "Person",
@@ -33,9 +33,9 @@
       "jobTitle": "Podcast Editor & Audio Engineer"
     },
     "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Podcast Editing" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mixing" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mastering" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Podcast Audio Editing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Podcast Video Editing" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Short Form Social Media Clips" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Show Notes" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Voice Over Editing" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Track Warping / BPM Correction" } },
@@ -85,9 +85,6 @@
             <a class="btn btn-primary" href="#contact">Get Started</a>
             <a class="btn btn-secondary" href="#showcase">See the work</a>
           </p>
-          <p class="hero-meta label">
-            <span>20+ Years</span><span>13 Shows</span><span>Reply in 24h</span>
-          </p>
         </div>
 
         <div class="hero-media" data-parallax="0.12">
@@ -104,101 +101,128 @@
       <div class="wrap">
         <p class="label">Showcase</p>
         <h2>Here are a few podcasts that we&rsquo;ve worked on</h2>
+
+        <div class="carousel" id="showcase-carousel">
+          <button type="button" class="carousel-btn carousel-prev" data-carousel-prev
+                  aria-controls="showcase-track" aria-label="Previous covers">
+            <span aria-hidden="true">&#8249;</span>
+          </button>
+          <ul class="showcase-track" id="showcase-track" tabindex="0"
+              aria-label="Podcast cover artwork">
+          <li>
+            <picture>
+              <source srcset="assets/covers/blood-town.webp" type="image/webp">
+              <img src="assets/covers/blood-town.jpg" width="600" height="600"
+                   loading="lazy" alt="Blood Town podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/changing-places.webp" type="image/webp">
+              <img src="assets/covers/changing-places.jpg" width="600" height="600"
+                   loading="lazy" alt="Changing Places podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/the-open-div.webp" type="image/webp">
+              <img src="assets/covers/the-open-div.jpg" width="600" height="600"
+                   loading="lazy" alt="The Open Div podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/the-celtic-ride.webp" type="image/webp">
+              <img src="assets/covers/the-celtic-ride.jpg" width="600" height="600"
+                   loading="lazy" alt="The Celtic Ride podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/e17-art-trail.webp" type="image/webp">
+              <img src="assets/covers/e17-art-trail.jpg" width="600" height="600"
+                   loading="lazy" alt="E17 Art Trail podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/cedar-lewisohn-stories.webp" type="image/webp">
+              <img src="assets/covers/cedar-lewisohn-stories.jpg" width="600" height="600"
+                   loading="lazy" alt="Cedar Lewisohn Stories podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/wisconsin-legends.webp" type="image/webp">
+              <img src="assets/covers/wisconsin-legends.jpg" width="600" height="600"
+                   loading="lazy" alt="Wisconsin Legends podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/built-tough.webp" type="image/webp">
+              <img src="assets/covers/built-tough.jpg" width="600" height="600"
+                   loading="lazy" alt="Built Tough podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/in-between-charges.webp" type="image/webp">
+              <img src="assets/covers/in-between-charges.jpg" width="600" height="600"
+                   loading="lazy" alt="In-between Charges podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/business-owners-journey.webp" type="image/webp">
+              <img src="assets/covers/business-owners-journey.jpg" width="600" height="600"
+                   loading="lazy" alt="Business Owners Journey podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/did-ya-know.webp" type="image/webp">
+              <img src="assets/covers/did-ya-know.jpg" width="600" height="600"
+                   loading="lazy" alt="Did Ya Know podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/french-culture-podcast.webp" type="image/webp">
+              <img src="assets/covers/french-culture-podcast.jpg" width="600" height="600"
+                   loading="lazy" alt="French Culture Podcast podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/age-tech-innovators.webp" type="image/webp">
+              <img src="assets/covers/age-tech-innovators.jpg" width="600" height="600"
+                   loading="lazy" alt="Age Tech Innovators podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/net-effective.webp" type="image/webp">
+              <img src="assets/covers/net-effective.jpg" width="600" height="600"
+                   loading="lazy" alt="Net Effective podcast cover art">
+            </picture>
+          </li>
+          <li>
+            <picture>
+              <source srcset="assets/covers/skipping-stones.webp" type="image/webp">
+              <img src="assets/covers/skipping-stones.jpg" width="600" height="600"
+                   loading="lazy" alt="Skipping Stones podcast cover art">
+            </picture>
+          </li>
+          </ul>
+          <button type="button" class="carousel-btn carousel-next" data-carousel-next
+                  aria-controls="showcase-track" aria-label="Next covers">
+            <span aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
       </div>
-      <ul class="showcase-track" data-parallax-x="0.06" tabindex="0" aria-label="Podcast cover artwork">
-        <li>
-          <picture>
-            <source srcset="assets/covers/blood-town.webp" type="image/webp">
-            <img src="assets/covers/blood-town.jpg" width="600" height="600"
-                 loading="lazy" alt="Blood Town podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/changing-places.webp" type="image/webp">
-            <img src="assets/covers/changing-places.jpg" width="600" height="600"
-                 loading="lazy" alt="Changing Places podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/the-open-div.webp" type="image/webp">
-            <img src="assets/covers/the-open-div.jpg" width="600" height="600"
-                 loading="lazy" alt="The Open Div podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/the-celtic-ride.webp" type="image/webp">
-            <img src="assets/covers/the-celtic-ride.jpg" width="600" height="600"
-                 loading="lazy" alt="The Celtic Ride podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/fairways-to-leadership.webp" type="image/webp">
-            <img src="assets/covers/fairways-to-leadership.jpg" width="600" height="600"
-                 loading="lazy" alt="Fairways to Leadership podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/e17-art-trail.webp" type="image/webp">
-            <img src="assets/covers/e17-art-trail.jpg" width="600" height="600"
-                 loading="lazy" alt="E17 Art Trail podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/moms-get-it-done.webp" type="image/webp">
-            <img src="assets/covers/moms-get-it-done.jpg" width="600" height="600"
-                 loading="lazy" alt="Moms Get It Done podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/cedar-lewisohn-stories.webp" type="image/webp">
-            <img src="assets/covers/cedar-lewisohn-stories.jpg" width="600" height="600"
-                 loading="lazy" alt="Cedar Lewisohn Stories podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/designed-for-learning.webp" type="image/webp">
-            <img src="assets/covers/designed-for-learning.jpg" width="600" height="600"
-                 loading="lazy" alt="Designed for Learning podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/pipelines-turbines.webp" type="image/webp">
-            <img src="assets/covers/pipelines-turbines.jpg" width="600" height="600"
-                 loading="lazy" alt="Pipelines &amp; Turbines podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/wisconsin-legends.webp" type="image/webp">
-            <img src="assets/covers/wisconsin-legends.jpg" width="600" height="600"
-                 loading="lazy" alt="Wisconsin Legends podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/built-tough.webp" type="image/webp">
-            <img src="assets/covers/built-tough.jpg" width="600" height="600"
-                 loading="lazy" alt="Built Tough podcast cover art">
-          </picture>
-        </li>
-        <li>
-          <picture>
-            <source srcset="assets/covers/in-between-charges.webp" type="image/webp">
-            <img src="assets/covers/in-between-charges.jpg" width="600" height="600"
-                 loading="lazy" alt="In-between Charges podcast cover art">
-          </picture>
-        </li>
-      </ul>
     </section>
+
     <section class="section services" id="services">
       <div class="wrap">
         <p class="label">Services</p>
@@ -206,9 +230,9 @@
 
         <div class="svc-grid">
           <article class="svc reveal">
-            <h3>Podcast Editing</h3>
+            <h3>Podcast Audio Editing</h3>
             <p>We take your raw audio and edit filler words, level the sound, and add intro/outro music.</p>
-            <button type="button" class="svc-toggle" aria-expanded="false" aria-controls="svc-1-body" aria-label="What&rsquo;s included in Podcast Editing">
+            <button type="button" class="svc-toggle" aria-expanded="false" aria-controls="svc-1-body" aria-label="What&rsquo;s included in Podcast Audio Editing">
               <span class="svc-toggle-label">What&rsquo;s included</span>
             </button>
             <div class="svc-body" id="svc-1-body" hidden>
@@ -224,18 +248,18 @@
           </article>
 
           <article class="svc reveal">
-            <h3>Mixing</h3>
-            <p>We will balance the levels of the speakers, music etc, and use FX to get everything sounding broadcast ready</p>
+            <h3>Podcast Video Editing</h3>
+            <p>We provide a full video edit from your multi or single cam footage. We can add lower thirds, and any intro/outro graphics or animations you may wish to provide. We can work with video from any source, i.e. Riverside, Zoom, or your own camera footage. Editing within Riverside also available.</p>
           </article>
 
           <article class="svc reveal">
-            <h3>Mastering</h3>
-            <p>Final touch on the audio for consistent and industry-specific loudness</p>
+            <h3>Short Form Social Media Clips</h3>
+            <p>We can provide a series of short-form social media clips for your episodes. Optimised for YouTube, TikTok, Reels, LinkedIn. Or Audiograms for audio only podcasts.</p>
           </article>
 
           <article class="svc reveal">
             <h3>Show Notes</h3>
-            <p>Descriptions and links for each episode</p>
+            <p>SEO Optimised show notes for your episodes.</p>
           </article>
         </div>
       </div>
@@ -327,18 +351,18 @@
           </figure>
 
           <figure class="quote reveal">
-            <blockquote>Engin has been so great to work with! He responds in a timely manner, does great work and gives suggestions on how to make my Podcast better. I&rsquo;m so happy to have him, and trust him to give me the feedback I need when dealing with technical issues. He&rsquo;s been so helpful as I&rsquo;m recording my podcasts and I would trust him with my work anytime!</blockquote>
-            <figcaption><span class="quote-who">Leslie Osborn</span>Host, Moms Get it Done Podcast</figcaption>
-          </figure>
-
-          <figure class="quote reveal">
             <blockquote>Working with Engin has been absolutely fantastic. He is incredibly talented and everything has turned out beyond my expectations! I feel like I landed on my feet with him! He understood the style I wanted from the very onset, and wasn&rsquo;t afraid to ask questions and offer his opinion, which I admire. If you are looking for a Podcast editor I cannot recommend Engin enough!</blockquote>
             <figcaption><span class="quote-who">Louise Rawlins Traynor</span>Host, The Celtic Ride Podcast</figcaption>
           </figure>
 
           <figure class="quote reveal">
-            <blockquote>One of my go-to&rsquo;s for taking care of professional, industry standard edits during crunch time. He over delivers! Humbled to be considered a partner.</blockquote>
-            <figcaption><span class="quote-who">Bryan Sheard</span>Professional voice over talent</figcaption>
+            <blockquote>Have worked with Engin for many years and he&rsquo;s been a solid engineer and track/ sample hunter and editor. He has great ears and works efficiently. Also as an ambient artist in his own right, I appreciate his music. Highly recommend him.</blockquote>
+            <figcaption><span class="quote-who">Matt Black</span>Coldcut</figcaption>
+          </figure>
+
+          <figure class="quote reveal">
+            <blockquote>Engin is an excellent podcast editor: professional, punctual, skilled, a clear communicator, and always makes sure he gets it right. I wholly recommend working with him on any audio project, whether a podcast or something else.</blockquote>
+            <figcaption><span class="quote-who">Courtney Traub</span>The French Culture Podcast</figcaption>
           </figure>
 
           <figure class="quote reveal">
@@ -347,8 +371,8 @@
           </figure>
 
           <figure class="quote reveal">
-            <blockquote>Brilliant service, saved time for me warping stuff which I&rsquo;m not even that good at and which totally ruins my creative flow usually. Very well done on a difficult song to align to a steady beat.</blockquote>
-            <figcaption><span class="quote-who">n2oukdnb</span>UK Drum n Bass producer</figcaption>
+            <blockquote>Engin is a top notch editor, we&rsquo;ve given him over 20 podcasts and he&rsquo;s done a phenomenal job, going above and beyond over and over again to make sure they are they highest of quality before publishing. His communication and reliability are excellent and we always trust him to get a great job done. Highly recommend to anyone looking for an editor!</blockquote>
+            <figcaption><span class="quote-who">Age Tech Innovators</span>Podcast team</figcaption>
           </figure>
         </div>
       </div>
@@ -365,8 +389,8 @@
         <!-- CONTACT PLACEHOLDERS — swap both values for the real ones before launch.
              These are the only two placeholder values on the page. -->
         <div class="contact-details">
-          <a class="contact-link" href="mailto:hello@editfadewarp.co.uk"
-             data-copy="hello@editfadewarp.co.uk">hello@editfadewarp.co.uk</a>
+          <a class="contact-link" href="mailto:info@editfadewarp.co.uk"
+             data-copy="info@editfadewarp.co.uk">info@editfadewarp.co.uk</a>
           <span class="contact-link contact-link-pending">+44 &middot;&middot;&middot;&middot;&middot; &middot;&middot;&middot;&middot;&middot;&middot;</span>
         </div>
         <!-- /CONTACT PLACEHOLDERS -->

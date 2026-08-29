@@ -1,8 +1,9 @@
 /* EditFadeWarp — behaviour
    1. Nav state
    2. Card expansion
-   3. Scroll reveals
-   4. Parallax
+   3. Carousel
+   4. Scroll reveals
+   5. Parallax
    All motion is behind prefers-reduced-motion and width guards.
 */
 
@@ -71,7 +72,45 @@
   });
 })();
 
-/* ---------- 3. Scroll reveals ---------- */
+/* ---------- 2c. Showcase carousel ---------- */
+(function carousel() {
+  document.querySelectorAll(".carousel").forEach(function (root) {
+    var track = root.querySelector(".showcase-track");
+    var prev = root.querySelector("[data-carousel-prev]");
+    var next = root.querySelector("[data-carousel-next]");
+    if (!track || !prev || !next) return;
+
+    function step() {
+      var item = track.querySelector("li");
+      if (!item) return track.clientWidth;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var unit = item.getBoundingClientRect().width + gap;
+      // Scroll close to a full page, snapped to whole covers, always at least one.
+      return Math.max(1, Math.floor(track.clientWidth / unit)) * unit;
+    }
+
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    }
+
+    prev.addEventListener("click", function () {
+      track.scrollBy({ left: -step(), behavior: "smooth" });
+    });
+    next.addEventListener("click", function () {
+      track.scrollBy({ left: step(), behavior: "smooth" });
+    });
+
+    track.addEventListener("scroll", function () {
+      window.requestAnimationFrame(sync);
+    }, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
+    sync();
+  });
+})();
+
+/* ---------- 4. Scroll reveals ---------- */
 var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var NARROW_QUERY = window.matchMedia("(max-width: 860px)");
 var MOTION_OK = !REDUCED && "IntersectionObserver" in window;
@@ -94,7 +133,7 @@ var MOTION_OK = !REDUCED && "IntersectionObserver" in window;
   });
 })();
 
-/* ---------- 4. Parallax ---------- */
+/* ---------- 5. Parallax ---------- */
 (function parallax() {
   if (!MOTION_OK) return;
 
